@@ -451,7 +451,7 @@
   function findSettingsContainer() {
     var headings = document.querySelectorAll('h2');
     for (var i = 0; i < headings.length; i++) {
-      if (headings[i].textContent.trim() === '品牌主題') {
+      if (headings[i].textContent.trim() === '新手說明輔助') {
         var panel = headings[i].closest('.pixel-panel');
         if (panel && panel.parentElement) return panel.parentElement;
       }
