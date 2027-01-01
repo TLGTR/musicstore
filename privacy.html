@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>琴行大亨 私隱政策</title>
-<meta name="description" content="琴行大亨私隱政策：Google登入只用於跨裝置同步遊戲存檔至玩家自己的Google Drive。">
+<meta name="description" content="琴行大亨私隱政策：Google登入只用於跨裝置同步遊戲存檔，雲端存檔儲存於Google Firebase。">
 <style>
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Microsoft JhengHei",sans-serif;margin:0;background:#f6f7f5;color:#1c2b26;line-height:1.7}
 main{max-width:760px;margin:0 auto;padding:32px 20px 56px}
@@ -22,42 +22,39 @@ p,li{font-size:16px}.meta{color:#5c6b65}a{color:#0b6e5d}
 <h2>1. 我們收集的資料</h2>
 <ul>
 <li><strong>遊戲存檔資料</strong>：遊戲進度、店舖狀態、金錢、員工、存貨及設定等遊戲內資料。</li>
-<li><strong>Google 帳戶基本識別</strong>：當你使用 Google 登入時，Google 會向本遊戲提供授權令牌，使本遊戲能存取下述專用存檔空間。本遊戲不會取得或儲存你的 Google 密碼。</li>
+<li><strong>Google 帳戶基本識別</strong>：當你使用 Google 登入時，本遊戲經 Google Firebase Authentication 取得你的帳戶識別碼（UID）及 Google 提供的帳戶基本資料（例如電郵地址），只用於辨認你的雲端存檔。本遊戲不會取得或儲存你的 Google 密碼。</li>
 <li><strong>本地儲存資料</strong>：如你不登入，存檔只儲存在你裝置的瀏覽器本地儲存空間。</li>
 </ul>
-<p>本遊戲不收集你的姓名、住址、電話號碼、付款資料、位置資料、通訊錄或電郵內容，亦不使用廣告追蹤器出售個人資料。</p>
+<p>本遊戲不收集你的住址、電話號碼、付款資料、位置資料、通訊錄或電郵內容，亦不使用廣告追蹤器出售個人資料。</p>
 
-<h2>2. Google 權限及用途（drive.appdata）</h2>
-<p>本遊戲只申請一項 Google 權限：<strong>drive.appdata</strong>。此權限只容許本遊戲存取其在你 Google Drive 內的專用隱藏 appDataFolder，用途僅限於：</p>
+<h2>2. Google 登入及用途</h2>
+<p>本遊戲使用 Google 登入（經 Google Firebase Authentication）只作以下用途：</p>
 <ul>
-<li>將你的遊戲存檔寫入你自己的 Google Drive；</li>
-<li>在另一部裝置登入同一 Google 帳戶時讀取存檔，實現跨裝置同步。</li>
+<li>辨認你的帳戶，將你的遊戲存檔同步至雲端；</li>
+<li>在另一部裝置登入同一 Google 帳戶時讀取存檔，實現跨裝置繼續遊戲。</li>
 </ul>
-<p>本遊戲無法查看、修改或刪除你 Google Drive 內的其他檔案，無法讀取你的 Gmail 電郵，亦無法得知你的 Google 密碼。所有登入及授權均在 Google 官方頁面完成。</p>
-<p>本遊戲對 Google 使用者資料的使用符合 Google API Services User Data Policy，包括 Limited Use 要求：資料只用於提供及改善上述存檔同步功能，不作廣告用途，不出售予第三方，除非法律要求或你明確同意，否則不會轉移予他人。</p>
+<p>本遊戲不會存取你的 Google Drive 檔案，無法讀取你的 Gmail 電郵，亦無法得知你的 Google 密碼。所有登入均在 Google 官方頁面完成。帳戶資料只用於提供存檔同步功能，不作廣告用途，不出售予第三方。</p>
 
 <h2>3. 資料儲存</h2>
 <ul>
-<li>雲端存檔儲存在你本人 Google Drive 的 appDataFolder，屬於你本人，由 Google 按其政策保護。</li>
-<li>本地存檔儲存在你的裝置瀏覽器內。</li>
-<li>開發者不設伺服器資料庫儲存玩家個人資料或遊戲存檔。</li>
+<li>雲端存檔儲存在 Google Firebase（Cloud Firestore，香港 asia-east2 區域）的資料庫內，以你的帳戶識別碼（UID）分開存放；存取規則只容許已登入的帳戶本人讀寫自己的存檔。</li>
+<li>本地存檔儲存在你的裝置瀏覽器內；未登入時只使用本地存檔。</li>
 </ul>
 
 <h2>4. 資料分享</h2>
-<p>我們不會出售、出租或分享你的個人資料予第三方作廣告或行銷用途。只有在法律要求、保障權利或防止濫用的情況下，才可能依法披露必要資料。Google 作為登入及 Drive 儲存服務提供者，其處理受 Google 私隱政策約束。</p>
+<p>我們不會出售、出租或分享你的個人資料予第三方作廣告或行銷用途。只有在法律要求、保障權利或防止濫用的情況下，才可能依法披露必要資料。Google 作為登入及雲端儲存（Firebase）服務提供者，其處理受 Google 私隱政策約束。</p>
 
 <h2>5. 資料保留及刪除</h2>
 <ul>
-<li>雲端存檔會保留在你的 Google Drive，直至你自行刪除或撤銷授權後刪除 appData 資料。</li>
+<li>雲端存檔會保留在 Firebase，直至你要求刪除（見第 6 節）。</li>
 <li>本地存檔會保留在你的裝置，直至你清除瀏覽器資料或在遊戲內刪除存檔。</li>
-<li>因開發者不持有你的存檔副本，我們無法代你刪除你 Drive 或裝置內的資料；你可按第 6 節自行刪除。</li>
 </ul>
 
-<h2>6. 撤銷授權</h2>
-<p>你可以隨時在 Google 帳戶的「第三方存取權／安全性」設定撤銷本遊戲的授權，並在 Google Drive 設定中刪除本遊戲的 appData 資料。撤銷後本遊戲將無法同步雲端存檔，但本地存檔不受影響。</p>
+<h2>6. 登出及刪除雲端資料</h2>
+<p>你可以在遊戲設定內隨時登出；登出後只使用裝置本地存檔。如要刪除你的雲端存檔及帳戶識別資料，請以登入所用的電郵地址聯絡 <a href="mailto:musicstoretlgtr@gmail.com">musicstoretlgtr@gmail.com</a>，我們會在核實後刪除。刪除後雲端存檔無法復原，本地存檔不受影響。</p>
 
 <h2>7. 資料安全</h2>
-<p>本遊戲網站經 HTTPS 提供，Google 登入採用 Google 官方 OAuth 流程，授權令牌只在你的瀏覽器與 Google 之間使用。我們採取合理措施保護資料，但互聯網傳輸無法保證百分百安全，請妥善保管你的 Google 帳戶及裝置。</p>
+<p>本遊戲網站經 HTTPS 提供，Google 登入採用 Google 官方 OAuth 流程，登入憑證由 Google 及 Firebase 處理。我們採取合理措施保護資料，但互聯網傳輸無法保證百分百安全，請妥善保管你的 Google 帳戶及裝置。</p>
 
 <h2>8. 兒童私隱</h2>
 <p>本遊戲並非專為 13 歲以下兒童設計，我們不會故意收集兒童的個人資料。如家長或監護人發現兒童曾提供資料，請聯絡我們處理。</p>
